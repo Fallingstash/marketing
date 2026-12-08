@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b0b">
+<title>SVEDOS — маркетинговое исследование</title>
+<style>
+:root{
+  --bg:#0a0b0b;--panel:#121615;--panel2:#191f1c;--paper:#f1f0e9;--muted:#a3aaa1;
+  --lime:#c8f36a;--lime2:#a6d94d;--orange:#f0a36d;--red:#e77b68;--line:rgba(241,240,233,.13);
+  --display:Impact,"Arial Narrow",Arial,sans-serif;--body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#050606;color:var(--paper);font-family:var(--body);overflow:hidden}
+body{display:grid;place-items:center}
+#stage{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;background:var(--bg);overflow:hidden;box-shadow:0 24px 100px rgba(0,0,0,.5);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.slide{display:none;position:absolute;inset:0;padding:5.2% 6.1% 5.3%;overflow:hidden;background:radial-gradient(ellipse at 82% 12%,rgba(200,243,106,.07),transparent 30%),linear-gradient(135deg,#0b0d0c,#090a0a 65%)}
+.slide.active{display:flex;flex-direction:column;animation:fade .34s ease both}
+@keyframes fade{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
+.slide:after{content:"";position:absolute;right:-4%;bottom:-27%;width:43%;height:68%;border:1px solid rgba(200,243,106,.09);border-radius:50%;box-shadow:0 0 0 18px rgba(200,243,106,.018),0 0 0 38px rgba(200,243,106,.014),0 0 0 58px rgba(200,243,106,.01);pointer-events:none}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:clamp(9px,.72vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--paper)}.brandmark{height:25px;width:25px;border:1px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font:10px var(--display);letter-spacing:0}
+.top-actions{display:flex;gap:8px;align-items:center}.source-btn,.note-btn{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);padding:7px 11px;border-radius:4px;cursor:pointer;font:inherit;letter-spacing:.09em;text-transform:uppercase}.source-btn:hover,.note-btn:hover{border-color:var(--lime);color:var(--lime)}
+.kicker{color:var(--lime);font-size:clamp(10px,.8vw,13px);font-weight:750;letter-spacing:.19em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}.kicker:before{content:"";height:2px;width:28px;background:var(--lime)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;letter-spacing:-.04em}h1{font-size:clamp(48px,6.6vw,94px);line-height:.91;max-width:900px}h2{font-size:clamp(34px,4.2vw,60px);line-height:.98;max-width:1050px;margin-bottom:20px}h3{font-size:clamp(17px,1.55vw,23px);line-height:1.04;letter-spacing:-.025em}
+.subhead{color:#d5d9d0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;max-width:760px}.muted{color:var(--muted)}.lime{color:var(--lime)}.orange{color:var(--orange)}.red{color:var(--red)}
+.content{position:relative;z-index:1;display:flex;flex-direction:column;min-height:0;flex:1}.footer{position:absolute;bottom:2.5%;left:6.1%;right:6.1%;display:flex;justify-content:space-between;align-items:center;color:#6d766d;font-size:10px;letter-spacing:.14em;text-transform:uppercase;z-index:2}.footer strong{color:var(--lime);font-weight:700}.tag{display:inline-flex;align-items:center;border:1px solid rgba(200,243,106,.35);color:var(--lime);font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;padding:7px 10px;border-radius:3px;white-space:nowrap}.rule{height:1px;background:var(--line);margin:18px 0}.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);padding:18px 19px;border-radius:4px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--lime);opacity:.75}.card p{color:#bcc3b9;font-size:clamp(11px,.93vw,14px);line-height:1.42;margin-top:8px}.micro{font-size:clamp(9px,.72vw,11px);line-height:1.4;color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:750;margin-bottom:9px}.big{font:clamp(34px,4vw,56px)/.95 var(--display);letter-spacing:-.025em;color:var(--lime)}.number{font:clamp(30px,3vw,44px)/1 var(--display);color:var(--lime)}
+.sticker{display:inline-block;background:var(--lime);color:#11150f;padding:8px 13px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:5px 5px 0 rgba(200,243,106,.15)}
+.wave{display:flex;align-items:center;gap:4px;height:64px;opacity:.9}.wave i{display:block;width:4px;max-height:100%;background:var(--lime);border-radius:3px;opacity:.9}.wave.small{height:28px;gap:2px}.wave.small i{width:2px}
+.cassette{width:190px;height:115px;border:1px solid rgba(241,240,233,.35);border-radius:8px;padding:12px;position:relative;background:linear-gradient(150deg,#252b27,#111512);transform:rotate(-7deg);box-shadow:14px 14px 0 rgba(0,0,0,.28)}.cassette .window{height:46px;border:1px solid rgba(241,240,233,.22);border-radius:24px;display:flex;justify-content:space-around;align-items:center}.cassette .reel{height:27px;width:27px;border:6px solid var(--lime);border-radius:50%;box-shadow:inset 0 0 0 2px #111}.cassette .label{margin-top:8px;font:10px var(--display);letter-spacing:.15em;color:var(--lime)}
+.hero{justify-content:center}.hero .hero-layout{display:grid;grid-template-columns:1.5fr .7fr;align-items:center;gap:30px;margin-top:4.5%}.hero h1 .line2{color:var(--lime);display:block}.hero .descriptor{font-size:clamp(15px,1.3vw,19px);color:#d3d8ce;max-width:600px;line-height:1.5;margin-top:25px}.hero-meta{display:flex;gap:22px;align-items:center;margin-top:34px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.hero-visual{display:flex;flex-direction:column;align-items:center;gap:28px}.hero-visual .wave{width:100%;justify-content:center;height:120px}.hero-visual .wave i{width:5px}.side-stamp{position:absolute;right:5.6%;top:20%;writing-mode:vertical-rl;transform:rotate(180deg);font:12px var(--display);letter-spacing:.2em;color:rgba(200,243,106,.6)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch;min-height:0;flex:1}.split>div{min-width:0}.quote{font-size:clamp(18px,1.75vw,25px);line-height:1.25;color:var(--paper);letter-spacing:-.025em}.quote em{font-style:normal;color:var(--lime)}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.metric{border-top:1px solid var(--line);padding-top:12px}.metric .big{font-size:clamp(28px,3vw,44px)}.metric .desc{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.35}
+.bar-list{display:flex;flex-direction:column;gap:13px}.bar-item{display:grid;grid-template-columns:minmax(135px,1.2fr) minmax(100px,2fr) 42px;gap:12px;align-items:center;font-size:clamp(10px,.9vw,13px)}.bar-label{color:#d4d9d1;line-height:1.25}.bar-track{height:9px;background:#252b26;border-radius:99px;overflow:hidden}.bar-fill{height:100%;width:var(--w);background:linear-gradient(90deg,var(--lime2),var(--lime));border-radius:99px}.bar-value{font:17px var(--display);color:var(--lime);text-align:right}
+.competitors{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:12px}.comp{background:#121714;border:1px solid var(--line);padding:14px 14px 13px;min-height:166px;position:relative}.comp .comp-name{font:clamp(17px,1.5vw,22px) var(--display);letter-spacing:.02em;color:var(--paper)}.comp .kind{color:var(--lime);font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:6px}.comp p{color:#aeb8ac;font-size:clamp(10px,.85vw,12px);line-height:1.38;margin-top:10px}.comp .idx{position:absolute;right:12px;top:10px;color:#58615a;font:13px var(--display)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px}.timeline .step{padding:16px 18px 0 0;border-top:1px solid var(--line);position:relative}.timeline .step:before{content:"";position:absolute;top:-5px;left:0;height:9px;width:9px;background:var(--lime);border-radius:50%}.timeline .step strong{font:18px var(--display);color:var(--lime)}.timeline .step p{font-size:12px;color:#b9c0b5;line-height:1.4;margin-top:7px;padding-right:14px}
+.interview-card{display:flex;flex-direction:column;gap:12px;min-height:290px}.interview-card .person{display:flex;justify-content:space-between;align-items:flex-start}.interview-card .person strong{font:26px var(--display);letter-spacing:.02em}.interview-card .person span{font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.interview-card .story{font-size:clamp(12px,1vw,15px);line-height:1.45;color:#d4d9d1}.interview-card .insight{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--lime);line-height:1.35}
+.hypo{width:100%;border-collapse:collapse;font-size:clamp(10px,.83vw,12px);line-height:1.25}.hypo th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid rgba(200,243,106,.35)}.hypo td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;color:#d2d7cf}.hypo td:first-child{width:47%;color:#e8eae3}.status{display:inline-block;padding:5px 7px;border-radius:3px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;white-space:nowrap}.status.ok{background:rgba(200,243,106,.13);color:var(--lime)}.status.partial{background:rgba(240,163,109,.13);color:var(--orange)}.status.unknown{background:rgba(255,255,255,.08);color:#b0b8ae}
+.flow{display:flex;align-items:stretch;gap:8px;margin-top:24px}.flow .node{flex:1;padding:13px 10px;background:#151b17;border:1px solid rgba(200,243,106,.25);min-width:0}.flow .node b{display:block;font:16px var(--display);color:var(--lime)}.flow .node span{display:block;font-size:10px;line-height:1.3;color:#b9c0b5;margin-top:6px}.flow .arr{align-self:center;color:var(--lime);font-size:18px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);padding:8px 10px;border-radius:2px;color:#c1c9bf;font-size:11px}.pill.hot{border-color:rgba(200,243,106,.5);color:var(--lime);background:rgba(200,243,106,.05)}
+.sources-toggle-floating{position:absolute;top:2.6%;right:6.1%;z-index:31}
+.sources-panel,.notes-panel{position:absolute;z-index:50;top:0;bottom:0;right:0;width:min(550px,48%);background:rgba(12,16,13,.97);border-left:1px solid rgba(200,243,106,.26);padding:30px;overflow:auto;transform:translateX(105%);transition:transform .28s ease;backdrop-filter:blur(14px)}.sources-panel.open,.notes-panel.open{transform:translateX(0)}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel-head h3{color:var(--lime);font:24px var(--display);letter-spacing:.08em;text-transform:uppercase}.close{background:none;border:1px solid var(--line);color:var(--paper);font-size:18px;padding:4px 10px;cursor:pointer}.source-list{display:flex;flex-direction:column;gap:13px}.source-list a{color:var(--paper);text-decoration:none;font-size:12px;line-height:1.35;border-bottom:1px solid var(--line);padding-bottom:12px}.source-list a:hover{color:var(--lime)}.source-list small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.notes-panel p{font-size:14px;line-height:1.5;color:#d3d8ce}.notes-panel .notehint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.controls{position:absolute;z-index:30;bottom:2.3%;right:6.1%;display:flex;align-items:center;gap:8px}.nav-btn{width:34px;height:28px;border:1px solid var(--line);background:#121714;color:var(--paper);cursor:pointer;font-size:15px}.nav-btn:hover{border-color:var(--lime);color:var(--lime)}.nav-btn:disabled{opacity:.25;cursor:default}.counter{font:12px var(--display);letter-spacing:.12em;color:var(--muted);min-width:49px;text-align:center}.progress{position:absolute;z-index:30;bottom:0;left:0;height:3px;background:#202620;width:100%}.progress span{display:block;height:100%;width:8.33%;background:var(--lime);transition:width .25s ease}
+.slide-index{font:clamp(42px,5.5vw,78px)/.8 var(--display);color:rgba(200,243,106,.1);position:absolute;right:6%;top:11%;z-index:0}.stamp-note{font:11px var(--display);letter-spacing:.18em;color:#859082;transform:rotate(-4deg);display:inline-block;border:1px solid rgba(200,243,106,.25);padding:7px 9px}
+.smallprint{font-size:9px;line-height:1.35;color:#768075}.accent-block{border-left:3px solid var(--lime);padding:4px 0 4px 15px}.accent-block p{color:#c8cec5;font-size:clamp(13px,1.1vw,16px);line-height:1.45}.dot-list{display:flex;flex-direction:column;gap:12px}.dot-list div{display:flex;gap:10px;align-items:flex-start;color:#cbd2c8;font-size:clamp(11px,.9vw,13px);line-height:1.4}.dot-list div:before{content:"";display:block;width:7px;height:7px;min-width:7px;border-radius:50%;background:var(--lime);margin-top:5px}
+@media (max-width:900px){body{display:block;overflow:auto}#stage{width:100vw;height:100dvh;aspect-ratio:auto;overflow:auto}.slide{position:relative;min-height:100dvh;height:auto;padding:28px 22px 76px;overflow:visible}.slide.active{display:flex}.hero .hero-layout,.split,.grid.two,.grid.three,.grid.four,.competitors,.metric-row{grid-template-columns:1fr}.hero-visual{display:none}.side-stamp,.slide-index{display:none}.topline{font-size:9px}.top-actions{gap:4px}.source-btn,.note-btn{padding:6px;font-size:8px}.footer{position:static;margin-top:35px}.controls{position:fixed;bottom:12px;right:12px}.sources-panel,.notes-panel{position:fixed;width:90%;padding:22px}.timeline{grid-template-columns:1fr 1fr;gap:16px}.flow{flex-wrap:wrap}.flow .node{flex:1 1 36%}.hypo{font-size:10px}.hypo td{padding:7px 4px}}
+@media print{html,body{overflow:visible;background:#fff}#stage{width:100%;height:auto;overflow:visible;box-shadow:none}.slide{display:flex!important;position:relative;page-break-after:always;width:100%;height:56.25vw}.controls,.progress,.top-actions,.sources-panel,.notes-panel{display:none!important}}
+
+/* Revision 2: tighter hierarchy, larger research evidence, and a clean closing slide. */
+.footer{right:6.1%;bottom:2.5%}
+.controls{bottom:4.4%}
+.slide-thanks h1 .line2{color:var(--lime);display:block}
+.slide-hypotheses .hypo{font-size:clamp(13px,1.08vw,15px)}
+.slide-hypotheses .hypo th{font-size:11px;padding:12px 13px}
+.slide-hypotheses .hypo td{padding:13px 13px}
+.slide-hypotheses .status{font-size:11px;padding:6px 9px}
+
+.slide-context .split{margin-top:7px!important;align-items:flex-start!important;gap:30px}
+.slide-context .split>div:last-child{padding-top:0}
+.slide-context .flow{margin-top:4px!important;gap:9px}
+.slide-problem .grid.three{margin-top:22px!important}
+.slide-problem .subhead{font-size:clamp(17px,1.55vw,22px);max-width:980px;line-height:1.42}
+.slide-problem .pill-row{margin-top:12px!important}
+.slide-market .grid.three{margin-top:27px!important;gap:18px}
+.slide-market .card{padding:25px 24px;min-height:190px}
+.slide-market .card .eyebrow{font-size:11px}
+.slide-market .card .big{font-size:clamp(48px,5.1vw,72px)}
+.slide-market .card p{font-size:clamp(13px,1.08vw,16px);line-height:1.45}
+.slide-market .metric-row{margin-top:25px;gap:16px}
+.slide-market .metric{padding-top:15px}
+.slide-market .metric .big{font-size:clamp(35px,3.8vw,54px)}
+.slide-market .metric .desc{font-size:clamp(11px,.92vw,13px);line-height:1.4}
+.slide-competition .competitors{margin-top:20px;gap:14px}
+.slide-competition .comp{min-height:185px;padding:18px 17px 16px}
+.slide-competition .comp .comp-name{font-size:clamp(20px,1.75vw,26px)}
+.slide-competition .comp .kind{font-size:10px}
+.slide-competition .comp p{font-size:clamp(12px,.98vw,14px);line-height:1.42;margin-top:12px}
+.slide-interviews .grid.two{margin-top:14px!important;gap:18px}
+.slide-interviews .interview-card{min-height:0;padding:20px 21px;gap:9px}
+.slide-interviews .interview-card .person strong{font-size:30px}
+.slide-interviews .interview-card .story{font-size:clamp(12px,1.02vw,15px);line-height:1.4}
+.slide-interviews .interview-card .insight{font-size:clamp(11px,.93vw,13px);padding-top:10px}
+.slide-interviews .interview-extra{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:2px}
+.slide-interviews .interview-extra span{font-size:clamp(10px,.82vw,12px);line-height:1.32;color:#aeb8ac}
+.slide-interviews .interview-extra span:before{content:'/ ';color:var(--lime);font-weight:800}
+.slide-survey .bar-list{gap:16px}
+.slide-survey .bar-item{grid-template-columns:minmax(165px,1.18fr) minmax(100px,2fr) 48px;gap:14px;font-size:clamp(12px,1vw,15px)}
+.slide-survey .bar-label{font-size:clamp(12px,1.02vw,15px);line-height:1.3}
+.slide-survey .bar-track{height:12px}
+.slide-survey .bar-value{font-size:21px}
+.slide-survey .eyebrow{font-size:11px;margin-bottom:11px}
+.slide-survey .card{padding:17px 17px}
+.slide-survey .card h3{font-size:clamp(16px,1.35vw,20px)}
+.slide-survey .card p{font-size:clamp(11px,.93vw,13px);line-height:1.4}
+.slide-pains h2{font-size:clamp(31px,3.65vw,52px);line-height:1.02;max-width:1120px;margin-bottom:7px}
+.slide-pains .grid.two{margin-top:16px!important;gap:13px}
+.slide-pains .pain-card{min-height:136px;padding:17px 18px}
+.slide-pains .pain-card h3{font-size:clamp(16px,1.4vw,20px)}
+.slide-pains .pain-card p{font-size:clamp(11px,.94vw,13px);line-height:1.38}
+.slide-pains .common-core{display:flex;align-items:center;gap:18px;margin-top:13px;padding:14px 18px;background:linear-gradient(90deg,rgba(200,243,106,.13),rgba(200,243,106,.035));border:1px solid rgba(200,243,106,.32)}
+.slide-pains .common-core strong{font:clamp(16px,1.45vw,21px) var(--display);letter-spacing:.02em;color:var(--lime);white-space:nowrap}
+.slide-pains .common-core p{font-size:clamp(12px,1vw,14px);line-height:1.4;color:#d4d9d1}
+.slide-hypotheses .hypo{font-size:clamp(12px,1vw,14px);line-height:1.35}
+.slide-hypotheses .hypo th{font-size:10px;padding:11px 12px}
+.slide-hypotheses .hypo td{padding:12px 12px}
+.slide-hypotheses .hypo td:first-child{width:43%}
+.slide-hypotheses .status{font-size:10px;padding:6px 8px}
+.slide-hypotheses .content>div[style*="overflow:hidden"]{margin-top:16px!important}
+.slide-position .flow{margin-top:29px;gap:11px}
+.slide-position .flow .node{padding:20px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:center}
+.slide-position .flow .node b{font-size:clamp(20px,1.8vw,26px)}
+.slide-position .flow .node span{font-size:clamp(12px,1vw,15px);line-height:1.35;margin-top:9px}
+.slide-position .flow .arr{font-size:26px}
+.slide-position .grid.three{margin-top:22px!important}
+.slide-position .grid.three .card{padding:17px 18px}
+.slide-position .grid.three .card p{font-size:clamp(12px,.97vw,14px)}
+.slide-conclusion .split{margin-top:27px!important;gap:30px}
+.slide-conclusion .accent-block .quote{font-size:clamp(21px,1.95vw,28px);line-height:1.3}
+.slide-conclusion .accent-block .subhead{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.45}
+.slide-conclusion .dot-list{gap:15px}
+.slide-conclusion .dot-list div{font-size:clamp(13px,1.08vw,16px);line-height:1.45}
+.slide-thanks{justify-content:center}
+.slide-thanks .thanks-layout{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:30px;flex:1;padding-top:3%}
+.slide-thanks h1{font-size:clamp(54px,7vw,100px);max-width:900px}
+.slide-thanks .thanks-copy{font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:#d5d9d0;margin-top:25px;max-width:650px}
+.slide-thanks .thanks-visual{display:flex;align-items:center;justify-content:center;min-height:280px;position:relative}
+.slide-thanks .vinyl{width:min(26vw,310px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,#171d19 0 2px,#252c26 3px 4px,#141916 5px 7px);border:1px solid rgba(200,243,106,.35);box-shadow:0 0 0 12px rgba(200,243,106,.035),0 0 0 25px rgba(200,243,106,.025),0 25px 60px rgba(0,0,0,.4);display:grid;place-items:center;transform:rotate(-12deg)}
+.slide-thanks .vinyl:before{content:'';position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 12px #151a16}
+.slide-thanks .vinyl:after{content:'SVEDOS · SIDE B';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);font:11px var(--display);letter-spacing:.13em;color:#e8f4d0;z-index:1;white-space:nowrap}
+.slide-thanks .thanks-sticker{margin-top:28px;display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(200,243,106,.35);padding:11px 14px;color:var(--lime);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.slide-thanks .thanks-sticker i{display:block;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 13px var(--lime)}
+@media (max-width:900px){
+ .slide-market .grid.three{grid-template-columns:1fr}
+ .slide-market .card{min-height:0}
+ .slide-competition .competitors{grid-template-columns:1fr 1fr}
+ .slide-interviews .interview-extra{grid-template-columns:1fr}
+ .slide-pains .common-core{align-items:flex-start;flex-direction:column;gap:6px}
+ .slide-thanks .thanks-layout{grid-template-columns:1fr}
+ .slide-thanks .thanks-visual{display:none}
+ .slide-thanks h1{font-size:clamp(42px,11vw,70px)}
+}
+
+
+/* Final typography and fit adjustments after browser preview. */
+.slide-hypotheses .hypo{font-size:15px;line-height:1.38}
+.slide-hypotheses .hypo th{font-size:12px;padding:13px 14px}
+.slide-hypotheses .hypo td{padding:14px 14px}
+.slide-hypotheses .status{font-size:11px;padding:7px 9px}
+.slide-conclusion .split{margin-top:20px!important}
+
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Презентация: маркетинговое исследование Svedos">
+
+<section class="slide active hero" data-title="Титульный" data-notes="Начни с короткого контекста: это не абстрактная идея для учебной работы, а твой реальный проект, который ты параллельно развиваешь и исследуешь. Сразу обозначь, что сегодня фокус — маркетинговое исследование и первые результаты CustDev.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> SVEDOS <span style="color:#596158">/</span> FIELD RESEARCH</div><div>МАРКЕТИНГОВЫЕ ИССЛЕДОВАНИЯ · 2026</div></div>
+  <div class="hero-layout content">
+    <div>
+      <div class="kicker">Исследование рынка и потребительского поведения</div>
+      <h1>ЗВУК ЕСТЬ.<span class="line2">ПЕРЕВОДА НЕТ.</span></h1>
+      <p class="descriptor">Маркетинговое исследование потребностей независимых музыкантов при самостоятельном микшировании и возможностей позиционирования AI-помощника Svedos.</p>
+      <div class="hero-meta"><span>Кемеровский государственный университет</span><span>Александр Солдатов</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="cassette"><div class="window"><div class="reel"></div><div class="reel"></div></div><div class="label">SIDE A · SVEDOS / 26</div></div>
+      <div class="wave" aria-hidden="true"><i style="height:18%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:31%"></i><i style="height:88%"></i><i style="height:50%"></i><i style="height:22%"></i><i style="height:68%"></i><i style="height:95%"></i><i style="height:42%"></i><i style="height:74%"></i><i style="height:32%"></i><i style="height:57%"></i><i style="height:20%"></i><i style="height:83%"></i><i style="height:46%"></i><i style="height:69%"></i><i style="height:29%"></i><i style="height:91%"></i><i style="height:39%"></i><i style="height:61%"></i><i style="height:25%"></i></div>
+      <span class="sticker">NOT A ONE-CLICK MIX</span>
+    </div>
+  </div>
+  <div class="side-stamp">LISTEN CLOSELY · THINK CLEARLY</div>
+  <div class="footer"><span>Маркетинговое исследование</span><span><strong>01</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-context" data-title="Контекст проекта" data-notes="Скажи буквально за 30–40 секунд, что такое Svedos. Он анализирует аудио и помогает понять, что происходит со звуком, предлагает конкретные шаги в привычной DAW и объясняет, почему их стоит попробовать. Важно подчеркнуть: продукт не должен автоматически решать за музыканта, что звучит правильно.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> SVEDOS / PROJECT CONTEXT</div><div>02 — ОТПРАВНАЯ ТОЧКА</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Контекст проекта</div>
+    <h2>Не «сделай микс за меня».<br><span class="lime">Помоги понять, что делать.</span></h2>
+    <div class="split" style="margin-top:7px;align-items:flex-start">
+      <div class="accent-block"><p class="quote">Svedos — AI-помощник / ментор по микшированию, который помогает переводить художественное намерение и слуховое ощущение в <em>осознанные технические действия</em>.</p><div class="rule"></div><div class="pill-row"><span class="pill hot">Авторство у музыканта</span><span class="pill">Объяснение вместо рецепта</span><span class="pill">Контекст конкретного трека</span></div></div>
+      <div>
+        <div class="eyebrow">Предполагаемый пользовательский цикл</div>
+        <div class="flow" style="margin-top:10px;flex-direction:column">
+          <div class="node"><b>01 / НАМЕРЕНИЕ</b><span>«Хочу добиться такого звучания» или «что-то не так»</span></div>
+          <div class="node"><b>02 / ПОНИМАНИЕ</b><span>Контекстный анализ и объяснение возможной причины</span></div>
+          <div class="node"><b>03 / ДЕЙСТВИЕ</b><span>Конкретный шаг в DAW и самостоятельное прослушивание</span></div>
+          <div class="node"><b>04 / РЕШЕНИЕ</b><span>Пользователь оценивает, стало ли ближе к его замыслу</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Продукт — контекст исследования, не предмет технической защиты</span><span><strong>02</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-problem" data-title="Проблема и исследовательский вопрос" data-notes="Здесь переходи от продукта к маркетингу. Исследуем не абстрактную любовь к AI, а ситуации, когда независимый музыкант сталкивается с задачей, не знает, какой технический шаг выбрать, и что делает вместо этого. Не все творческие трудности обязательно являются проблемой: экспериментирование может нравиться человеку.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> CUSTOMER PROBLEM</div><div>03 — ЧТО ИССЛЕДУЕМ</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Проблема и исследовательский вопрос</div>
+    <h2>Разрыв между тем,<br>что музыкант <span class="lime">слышит</span>,<br>и тем, что он <span class="lime">делает</span>.</h2>
+    <div class="grid three" style="margin-top:22px">
+      <div class="card"><div class="eyebrow">Наблюдаемое ощущение</div><h3>«Звучит грязно»</h3><p>«Вокал не сидит в бите», «эффект не получается», «что-то конфликтует».</p></div>
+      <div class="card"><div class="eyebrow">Барьер</div><h3>«Не знаю, что крутить»</h3><p>Поиск параметра, плагина или способа может идти через пробу и ошибку, туториалы или советы.</p></div>
+      <div class="card"><div class="eyebrow">Риск продукта</div><h3>«Сделать чище ≠ лучше»</h3><p>Автоматическое исправление может лишить микс намеренной агрессии, грязи или индивидуальности.</p></div>
+    </div>
+    <div class="rule"></div>
+    <p class="subhead">Исследовательский вопрос: какие реальные задачи и барьеры возникают у независимых музыкантов при самостоятельном микшировании — и в каких ситуациях объясняющая AI-поддержка может создавать ценность?</p>
+    <div class="pill-row" style="margin-top:14px"><span class="pill">Объект: рынок инструментов самостоятельного микширования</span><span class="pill">Предмет: потребности, барьеры и поведение музыкантов</span><span class="pill hot">Цель: обосновать направление позиционирования Svedos</span></div>
+  </div>
+  <div class="footer"><span>Фокус — на реальных ситуациях и поведении, а не только на мнении об идее</span><span><strong>03</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-market" data-title="Рынок и тренды" data-notes="Поясни, что рынок AI в музыке гораздо шире Svedos: туда входят генерация, рекомендации, мастеринг, обучение и production tools. Поэтому 5,55 млрд долларов — не рынок, который Svedos может целиком обслуживать. Сравнение Moises и LANDR показывает распространённость AI в разных аудиториях, но методики и выборки разные. Отдельно отметь, что 32% — доля среди подтвердивших использование AI, а не от всех музыкантов.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> MARKET SIGNALS</div><div>04 — КОНЪЮНКТУРА</div></div>
+  <div class="content" style="padding-top:3.5%">
+    <div class="kicker">Рынок AI в музыке</div>
+    <h2>Категория растёт.<br><span class="lime">Сценарии становятся конкретнее.</span></h2>
+    <div class="grid three" style="margin-top:20px">
+      <div class="card"><div class="eyebrow">Мировой рынок AI в музыке</div><div class="big">$5.55B</div><p>Оценка на 2026 год по The Business Research Company. Прогноз на 2030 год — $12.86B.</p></div>
+      <div class="card"><div class="eyebrow">Использовали AI в музыке</div><div class="big">67%</div><p>Из 1 525 опрошенных музыкантов в исследовании Water & Music / Moises; около 80% набраны через базу Moises.</p></div>
+      <div class="card"><div class="eyebrow">AI для mixing / mastering</div><div class="big">32%</div><p>Доля среди подтвердивших использование AI в исследовании Moises / Water & Music (n = 1 021).</p></div>
+    </div>
+    <div class="metric-row">
+      <div class="metric"><div class="big">23.4%</div><div class="desc">прогноз CAGR AI in Music, 2026–2030</div></div>
+      <div class="metric"><div class="big">44%</div><div class="desc">AI-пользователи используют AI для практики / развития навыков</div></div>
+      <div class="metric"><div class="big">87%</div><div class="desc">AI adoption в опросе LANDR среди 1 241 участников сообщества LANDR</div></div>
+      <div class="metric"><div class="big">58%</div><div class="desc">AI-пользователи в опросе Moises обеспокоены аутентичностью</div></div>
+    </div>
+    <p class="smallprint" style="margin-top:14px">Важно: оценки относятся к широкой категории AI в музыке. Выборки LANDR и Moises различаются и не являются прямым сравнением; эти показатели не определяют размер адресуемого рынка Svedos. Источники: [1]–[3].</p>
+  </div>
+  <div class="footer"><span>Рыночные цифры — контекст направления, не оценка TAM продукта</span><span><strong>04</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-competition" data-title="Конкурентная среда" data-notes="Не говори, что ниша свободна. Ключевое наблюдение исследования — в ней уже есть объясняющие и диалоговые решения. Cryo Mix особенно близок по естественно-языковому управлению миксом, Mixroom — по Co-producer-подходу. Поэтому гипотеза Svedos должна быть уже: отдельный помогающий слой поверх привычной DAW, с упором на обучение, контекст анализа и Artistic Exemption. Отметь, что конкуренция включает и бесплатные альтернативы — YouTube, друзей, форумы и общие AI.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> COMPETITIVE LANDSCAPE</div><div>05 — КОНКУРЕНТНАЯ СРЕДА</div></div>
+  <div class="content" style="padding-top:3.5%">
+    <div class="kicker">Конкуренты и альтернативы</div>
+    <h2>Не пустая ниша.<br><span class="lime">Нужна точная дифференциация.</span></h2>
+    <div class="competitors">
+      <div class="comp"><span class="idx">01</span><div class="comp-name">LANDR</div><div class="kind">Автоматизация</div><p>Онлайн-мастеринг и плагины. Быстро выдаёт готовый мастер; меньше фокуса на обучении ручным действиям в миксе.</p></div>
+      <div class="comp"><span class="idx">02</span><div class="comp-name">iZotope</div><div class="kind">AI внутри плагина</div><p>Nectar 5: Vocal Assistant, Custom Flow, модульная обработка и управление цепочкой в DAW.</p></div>
+      <div class="comp"><span class="idx">03</span><div class="comp-name">sonible</div><div class="kind">Анализ / коррекция</div><p>smart:EQ 4 анализирует спектр, балансирует частоты и учитывает взаимодействие дорожек.</p></div>
+      <div class="comp"><span class="idx">04</span><div class="comp-name">Cryo Mix</div><div class="kind">Диалоговый AI-микс</div><p>Nova переводит запрос на естественном языке в изменения дорожек; пользователь сравнивает, принимает или отменяет.</p></div>
+      <div class="comp"><span class="idx">05</span><div class="comp-name">Mixroom</div><div class="kind">AI Co-producer</div><p>Разговорный AI-партнёр внутри собственной DAW-среды; изменения можно проверить, скорректировать или отменить.</p></div>
+      <div class="comp"><span class="idx">06</span><div class="comp-name">ChatGPT</div><div class="kind">Общий AI-ассистент</div><p>Объясняет техники и термины; пользователь сам должен предоставить контекст и проверить совет.</p></div>
+      <div class="comp"><span class="idx">07</span><div class="comp-name">YouTube</div><div class="kind">Самообучение</div><p>Бесплатные уроки и примеры; нужно найти релевантный материал и адаптировать к своему треку.</p></div>
+      <div class="comp" style="background:rgba(200,243,106,.075);border-color:rgba(200,243,106,.48)"><span class="idx">?</span><div class="comp-name" style="color:var(--lime)">SVEDOS</div><div class="kind">Позиционирующая гипотеза</div><p>Объясняющий слой поверх привычной DAW: намерение → анализ → понятное действие → слуховая оценка.</p></div>
+    </div>
+    <p class="smallprint" style="margin-top:11px">Позиции описаны качественно, по официальным продуктовым страницам; это не рейтинг качества. Источники: [4]–[9].</p>
+  </div>
+  <div class="footer"><span>Конкурируем также с привычным поведением пользователя</span><span><strong>05</strong> / 13</span></div>
+</section>
+
+<section class="slide" data-title="Методология исследования" data-notes="Подчеркни, что это пилотное исследование на стадии продолжающегося CustDev. Методы: кабинетное изучение рынка и конкурентов; два глубинных интервью; четыре заполненные анкеты; качественная проверка прототипа с двумя описанными эпизодами обратной связи. Это не репрезентативная количественная работа и не контролируемый эксперимент. Никаких процентов от генеральной совокупности мы не заявляем.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> RESEARCH DESIGN</div><div>06 — МЕТОДОЛОГИЯ</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Как проводилось исследование</div>
+    <h2>Пилотный CustDev.<br><span class="lime">Качество наблюдений важнее масштаба.</span></h2>
+    <div class="grid four" style="margin-top:25px">
+      <div class="card"><div class="number">01</div><h3 style="margin-top:12px">Desk research</h3><p>Рыночные обзоры, официальные продуктовые страницы, позиционирование и публичные цены.</p></div>
+      <div class="card"><div class="number">02</div><h3 style="margin-top:12px">Интервью</h3><p>Два глубинных разговора с музыкантами разного опыта: Влад и Кирилл.</p></div>
+      <div class="card"><div class="number">03</div><h3 style="margin-top:12px">Анкетирование</h3><p>4 ответа на пилотную онлайн-анкету о самостоятельном сведении вокала.</p></div>
+      <div class="card"><div class="number">04</div><h3 style="margin-top:12px">Прототип</h3><p>Качественная обратная связь; два пользовательских эпизода с применением рекомендаций.</p></div>
+    </div>
+    <div class="rule"></div>
+    <div class="split" style="grid-template-columns:1.25fr .75fr;align-items:center">
+      <div>
+        <div class="eyebrow">Профиль пилотной анкеты</div>
+        <div class="pill-row"><span class="pill hot">n = 4</span><span class="pill">возраст 18–24 — 4/4</span><span class="pill">опыт 1–3 года — 1</span><span class="pill">3–5 лет — 1</span><span class="pill">более 5 лет — 2</span><span class="pill">FL Studio — 3</span><span class="pill">Ableton — 3</span><span class="pill">Logic — 1</span></div>
+      </div>
+      <div class="accent-block"><p>Выборка мала и нерепрезентативна. Результаты помогают формировать и уточнять гипотезы, но не позволяют переносить доли на всю аудиторию музыкантов.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Период опроса: 20.10–15.11.2026 · первичные данные</span><span><strong>06</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-interviews" data-title="Глубинные интервью" data-notes="Расскажи два разных кейса. Влад — музыка как хобби, ему нравится самостоятельно создавать, но его трудности с мелодией и слоями могут быть про композицию, а не про микширование. Идея Svedos понравилась, одна рекомендация субъективно помогла. Кирилл опытнее: пример поиска эффекта Outro — около часа экспериментов с Gross Beat и автоматизацией FabFilter, затем нашёл пресет Fruity Love Filter. По его словам, три рекомендации Svedos применил, и микс стал чище. Но исходники и слепое сравнение отсутствуют. Также не всякую проблему музыкант хочет устранять: эксперимент может быть частью удовольствия.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> VOICE OF USERS</div><div>07 — ГЛУБИННЫЕ ИНТЕРВЬЮ</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Два интервью · два контекста</div>
+    <h2>Проблема не всегда там,<br>где её <span class="lime">ожидает продукт</span>.</h2>
+    <div class="grid two" style="margin-top:14px;flex:1">
+      <div class="card interview-card">
+        <div class="person"><div><strong>ВЛАД</strong><div class="eyebrow" style="margin-top:5px">Музыка как хобби · самостоятельный автор</div></div><span>Интервью 01</span></div>
+        <p class="story">Не ориентирован на музыкальную карьеру; ему нравится самостоятельно создавать музыку и периодически возвращаться к ней. В звучании любит тяжёлый бас, а ударные воспринимает как ритмическую основу.</p>
+        <p class="story">Сложности чаще возникают при создании мелодических нот и сочетании слоёв. Использует EQ и разбирается с инструментами по мере необходимости.</p>
+        <div class="interview-extra"><span>Идея Svedos понравилась; особенно — бесплатный формат.</span><span>Один совет, по его оценке, помог улучшить звук.</span><span>Готовность платить и частота повторной потребности не установлены.</span></div>
+        <div class="insight">ИНСАЙТ: не всякая сложность музыканта — проблема микширования. Важно отличать композиционную задачу от технического барьера.</div>
+      </div>
+      <div class="card interview-card">
+        <div class="person"><div><strong>КИРИЛЛ</strong><div class="eyebrow" style="margin-top:5px">Более опытный музыкант · FL Studio</div></div><span>~94 минуты</span></div>
+        <p class="story">Обычно знает, как добиться желаемого звука. При поиске эффекта Outro около часа экспериментировал с Gross Beat и автоматизацией FabFilter, пока не нашёл пресет Fruity Love Filter.</p>
+        <p class="story">Также разбирался с роботизированным звучанием, слишком плотным reverb и многослойным crowd chant. По воспоминанию, применил 3 рекомендации Svedos после анализа стерео и услышал более чистый результат.</p>
+        <div class="interview-extra"><span>Предпочитает понимать параметры, а не копировать рецепт.</span><span>Намеренная грязь и агрессия могут быть частью vibe.</span><span>Сильной готовности платить за продукт не выявлено.</span></div>
+        <div class="insight">ИНСАЙТ: потенциальная ценность — сократить технический поиск, не лишая музыканта контроля и авторского характера.</div>
+      </div>
+    </div>
+    <p class="smallprint" style="margin-top:8px">Оценки результата субъективны: точные рекомендации, исходные аудиофайлы и слепая проверка до/после не зафиксированы.</p>
+  </div>
+  <div class="footer"><span>Не смешиваем технические, композиционные и творческие затруднения</span><span><strong>07</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-survey" data-title="Результаты мини-опроса" data-notes="Это маленькая выборка, поэтому проговаривай абсолютные числа вместе с процентами: 3 из 4, а не просто 75%. Важные результаты: 3 из 4 хотят сохранить свой характер звука; 3 из 4 крутят параметры наугад; по 2 используют YouTube, спрашивают друзей/чаты или откладывают трек. Все 4 готовы в принципе к загрузке аудио и повторной проверке, при этом один уточнил, что процесс должен быть недолгим. Все 4 гипотетически пользовались бы конкретными советами. Ни один из четырёх не сообщил, что уже пользовался автоматическими сервисами сведения/мастеринга.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> SURVEY RESULTS</div><div>08 — МИНИ-ОПРОС</div></div>
+  <div class="content" style="padding-top:3.5%">
+    <div class="kicker">Анкета «Сведение вокала: как вы это делаете и что мешает»</div>
+    <h2>Самый заметный сигнал —<br><span class="lime">сохранить свой звук.</span></h2>
+    <div class="split" style="grid-template-columns:1.08fr .92fr;gap:30px;margin-top:15px">
+      <div>
+        <div class="eyebrow">Самая сложная задача · n = 4</div>
+        <div class="bar-list">
+          <div class="bar-item"><span class="bar-label">Сохранить авторский характер</span><div class="bar-track"><div class="bar-fill" style="--w:75%"></div></div><span class="bar-value">3/4</span></div>
+          <div class="bar-item"><span class="bar-label">Сочетать вокал и бит</span><div class="bar-track"><div class="bar-fill" style="--w:25%"></div></div><span class="bar-value">1/4</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="eyebrow">Что делают при затруднении · множественный выбор</div>
+        <div class="bar-list">
+          <div class="bar-item"><span class="bar-label">Крутят параметры наугад</span><div class="bar-track"><div class="bar-fill" style="--w:75%"></div></div><span class="bar-value">3/4</span></div>
+          <div class="bar-item"><span class="bar-label">YouTube</span><div class="bar-track"><div class="bar-fill" style="--w:50%"></div></div><span class="bar-value">2/4</span></div>
+          <div class="bar-item"><span class="bar-label">Друзья / чаты</span><div class="bar-track"><div class="bar-fill" style="--w:50%"></div></div><span class="bar-value">2/4</span></div>
+          <div class="bar-item"><span class="bar-label">Откладывают трек</span><div class="bar-track"><div class="bar-fill" style="--w:50%"></div></div><span class="bar-value">2/4</span></div>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
+        <div class="card"><div class="big">4/4</div><h3>Готовы к циклу выгрузки</h3><p>Экспортировать трек и загрузить для повторной проверки; один ответ — при условии, что это быстро.</p></div>
+        <div class="card"><div class="big">4/4</div><h3>Открыты к советам</h3><p>Трое — «скорее да», один — «да, точно» о сервисе конкретных рекомендаций.</p></div>
+        <div class="card" style="grid-column:span 2"><div class="eyebrow">Опыт автоматических сервисов</div><h3>0 из 4 уже пользовались</h3><p>Двое не пробовали, но заинтересованы; двое указали, что не пробовали. Это не даёт оснований судить о сравнительной эффективности альтернатив.</p></div>
+        <p class="smallprint" style="grid-column:span 2">Проценты отражают только n = 4; один ответ равен 25 п.п. Вопросы о намерении не доказывают фактическое использование или готовность платить.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Пилотная выборка · описательная статистика</span><span><strong>08</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-pains" data-title="Открытые ответы и барьеры" data-notes="Здесь покажи, почему нельзя делать один универсальный совет. Четыре открытых ответа дали разные сценарии: конфликт частот при большом числе вокальных дублей; стандартная цепочка не подошла непривычному жанру, из-за чего демо отложили; чрезмерная компрессия, срез верхов и сильный де-эссинг сделали голос сухим и шипелявым; четвёртый участник отметил, что многое зависит от чистоты исходников. Ключевое маркетинговое наблюдение: задача пользователя часто описывается общими словами, а причина может быть иной.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> OPEN ANSWERS / PAIN POINTS</div><div>09 — КАЧЕСТВЕННЫЕ СИГНАЛЫ</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Разные точки входа · одна общая потребность</div>
+    <h2>Когда привычный алгоритм<br>заводит в тупик — <span class="lime">Svedos помогает найти следующий шаг.</span></h2>
+    <div class="grid two" style="margin-top:16px;flex:1">
+      <div class="card pain-card"><div class="eyebrow">01 / Технический конфликт</div><h3>Дорожки мешают друг другу</h3><p>Несколько вокальных дублей конфликтуют по частотам. Пользователь не понимает, как развести их и в итоге откладывает материал.</p></div>
+      <div class="card pain-card"><div class="eyebrow">02 / Контекст и жанр</div><h3>Привычная цепочка не подходит</h3><p>Стандартная обработка не объединяет бит и вокал в непривычном жанре. Знакомый рецепт перестаёт работать.</p></div>
+      <div class="card pain-card"><div class="eyebrow">03 / Ошибка в выборе действия</div><h3>Обработка ухудшает результат</h3><p>Сильная компрессия, срез верхов и интенсивный de-essing делают голос сухим и неестественным.</p></div>
+      <div class="card pain-card"><div class="eyebrow">04 / Ограничение исходника</div><h3>Проблема начинается до микса</h3><p>Качество записи влияет на объём последующей обработки: не каждую проблему можно решить плагинами.</p></div>
+    </div>
+    <div class="common-core"><strong>ОБЩЕЕ ЯДРО</strong><p>Музыкант понимает, что результат не устраивает, но привычный способ поиска или набор действий не приводит к решению. Svedos должен помочь разобраться в контексте и предложить осмысленный следующий шаг — с объяснением «почему».</p></div>
+  </div>
+  <div class="footer"><span>Контекстная диагностика важнее универсального списка «ошибок»</span><span><strong>09</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-hypotheses" data-title="Проверка гипотез" data-notes="Это ключевой академический слайд. Пройдись по статусам, не пересказывая всё дословно. H1 частично поддержана, H2 наиболее сильный предварительный сигнал, H3 пока данных недостаточно, H4 предварительно поддержана, H5 есть ранние позитивные субъективные эпизоды, H6 и H7 не проверены. Отдельно подчеркни: мы не можем говорить о подтверждённой платёжеспособности или удержании.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> HYPOTHESIS CHECK</div><div>10 — РЕЗУЛЬТАТЫ</div></div>
+  <div class="content" style="padding-top:3%">
+    <div class="kicker">Предварительная проверка семи гипотез</div>
+    <h2>Что поддержано данными.<br><span class="lime">Что пока открыто.</span></h2>
+    <div style="margin-top:12px;overflow:hidden">
+      <table class="hypo">
+        <thead><tr><th>Гипотеза</th><th>Результат</th><th>Краткое основание</th></tr></thead>
+        <tbody>
+          <tr><td><b>H1.</b> Перевод звукового намерения в действие</td><td><span class="status partial">Частично</span></td><td>Кейс Кирилла + несколько сценариев из анкеты; причины неоднородны.</td></tr>
+          <tr><td><b>H2.</b> Улучшение без потери характера</td><td><span class="status ok">Предварительно</span></td><td>3 из 4 указали сохранение собственного звука как главную сложность.</td></tr>
+          <tr><td><b>H3.</b> Контекстные подсказки лучше общей теории</td><td><span class="status unknown">Недостаточно данных</span></td><td>Нет сравнения Svedos с YouTube, форумами или специалистом.</td></tr>
+          <tr><td><b>H4.</b> Важно понимать «почему»</td><td><span class="status partial">Предварительно</span></td><td>Прямой ответ в анкете и предпочтение Кирилла разбираться в параметрах.</td></tr>
+          <tr><td><b>H5.</b> Советы применяются и дают результат</td><td><span class="status partial">Ранний сигнал</span></td><td>2 субъективных эпизода; нет аудио и независимой проверки.</td></tr>
+          <tr><td><b>H6.</b> Повторяемая потребность / возврат</td><td><span class="status unknown">Не проверена</span></td><td>Нет данных о повторных сессиях и удержании.</td></tr>
+          <tr><td><b>H7.</b> Готовность платить</td><td><span class="status unknown">Не проверена</span></td><td>Нет ценового теста или реального платёжного действия.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="smallprint" style="margin-top:10px">Все статусы являются предварительной оценкой для пилотной выборки, а не статистическим подтверждением.</p>
+  </div>
+  <div class="footer"><span>Интерес к идее ≠ регулярное использование ≠ готовность платить</span><span><strong>10</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-position" data-title="Позиционирование и рекомендации" data-notes="Выведи позиционирование из обнаруженного сигнала, но назови его гипотезой, а не доказанным market fit. Ядро — самостоятельные музыканты и продюсеры, которые работают в DAW и время от времени застревают на диагностике или выборе действия. Не сужай до рэпа, пока данные не покажут жанровую концентрацию. Принцип Artistic Exemption — не улучшать звук любой ценой, а выяснять, является ли характеристика нежелательной. Упомяни риск совпадающего названия SVEDOS с действующим сервисом сведения/мастеринга и нужду в отдельной юридической проверке.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> POSITIONING DIRECTION</div><div>11 — РЕКОМЕНДАЦИИ</div></div>
+  <div class="content" style="padding-top:3.7%">
+    <div class="kicker">Направление позиционирования</div>
+    <h2>AI-наставник,<br><span class="lime">а не авто-микшер.</span></h2>
+    <p class="subhead" style="margin-top:4px">Svedos помогает понять, что происходит со звуком и что попробовать в DAW, не забирая у музыканта авторский контроль.</p>
+    <div class="eyebrow" style="margin-top:23px;margin-bottom:-15px;color:var(--lime)">Цикл пользовательской ценности</div>
+    <div class="flow">
+      <div class="node"><b>НАМЕРЕНИЕ</b><span>Что хочу услышать / что беспокоит</span></div><div class="arr">→</div>
+      <div class="node"><b>ДИАГНОСТИКА</b><span>Сигналы и вероятные причины</span></div><div class="arr">→</div>
+      <div class="node"><b>ОБЪЯСНЕНИЕ</b><span>Что попробовать и почему</span></div><div class="arr">→</div>
+      <div class="node"><b>ПРОВЕРКА</b><span>Прослушать и решить самому</span></div>
+    </div>
+    <div class="grid three" style="margin-top:20px">
+      <div class="card"><div class="eyebrow">Продукт</div><h3>1–2 приоритетных шага</h3><p>Конкретная рекомендация с контекстом, ограничениями и объяснением — не длинный список «дефектов».</p></div>
+      <div class="card"><div class="eyebrow">Философия</div><h3>Artistic Exemption</h3><p>Отличать технический риск от осознанного художественного выбора; не выравнивать всё под нейтральный стандарт.</p></div>
+      <div class="card"><div class="eyebrow">Маркетинг</div><h3>Не обещать магию</h3><p>Обещать понимание и контроль, а не «профессиональный микс в один клик» или гарантированное улучшение.</p></div>
+    </div>
+    <p class="smallprint" style="margin-top:10px">Отдельный риск бренда: обнаружен одноимённый сервис SVEDOS в сфере сведения/мастеринга; необходима проверка названия и правового статуса до масштабирования.</p>
+  </div>
+  <div class="footer"><span>Позиционирование — гипотеза, которую предстоит тестировать</span><span><strong>11</strong> / 13</span></div>
+</section>
+
+<section class="slide slide-conclusion" data-title="Выводы и следующий этап" data-notes="Заверши честно: исследование не заканчивается защитой. Оно позволило уточнить проблему и сформировать следующий цикл проверок. Следующие шаги — интервью на последних реальных эпизодах, наблюдаемый тест на собственном треке пользователя, фиксация действий до/после, сохранение художественного намерения, сравнение с привычными альтернативами, затем возвращаемость и только потом платежный тест. Можно сказать, что ценность работы не в том, что все гипотезы подтверждены, а в том, что стало яснее, что именно проверять дальше.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> NEXT RESEARCH LOOP</div><div>12 — ИТОГ</div></div>
+  <div class="content" style="padding-top:4%">
+    <div class="kicker">Вывод и дальнейшая работа</div>
+    <h2>Исследование не закрывает<br>вопрос. Оно <span class="lime">уточняет следующий шаг</span>.</h2>
+    <div class="split" style="grid-template-columns:.92fr 1.08fr;margin-top:22px">
+      <div class="accent-block"><p class="quote">Первые сигналы указывают на ценность помощи, которая сохраняет авторский характер звучания и переводит неопределённость в понятное действие.</p><div class="rule"></div><p class="subhead" style="font-size:18px;line-height:1.45">Но устойчивый спрос, повторное использование, превосходство над альтернативами и готовность платить ещё не доказаны.</p></div>
+      <div>
+        <div class="eyebrow">Приоритеты следующего CustDev</div>
+        <div class="dot-list">
+          <div>Проверять повторяемость проблемы на новых интервью и конкретных недавних эпизодах.</div>
+          <div>Тестировать рекомендации на собственном треке пользователя и фиксировать «до / после».</div>
+          <div>Измерять понятность, применение, слышимую разницу и соответствие намерению автора.</div>
+          <div>Сравнивать Svedos с привычным способом решения той же задачи.</div>
+          <div>Проверить возвращаемость; платную ценность исследовать после подтверждения реальной пользы.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <div class="wave small" aria-hidden="true"><i style="height:30%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:90%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:43%"></i><i style="height:100%"></i><i style="height:58%"></i><i style="height:25%"></i><i style="height:72%"></i><i style="height:45%"></i><i style="height:92%"></i><i style="height:36%"></i><i style="height:60%"></i><i style="height:24%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:30%"></i></div>
+      <div class="sticker">LISTEN. LEARN. ITERATE.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Спасибо за внимание</span><span><strong>12</strong> / 13</span></div>
+</section>
+
+
+<section class="slide slide-thanks" data-title="Спасибо за внимание" data-notes="Заверши без дополнительного длинного вывода. Можно сказать: «Спасибо за внимание. Буду рад ответить на вопросы и обсудить как результаты исследования, так и дальнейшее развитие проекта». Если вопрос касается ограничений выборки, подчеркни, что CustDev продолжается и текущие данные рассматриваются как предварительные сигналы.">
+  <div class="topline"><div class="brand"><div class="brandmark">SV</div> SVEDOS / FIELD NOTES</div><div>13 — Q&A</div></div>
+  <div class="thanks-layout content">
+    <div>
+      <div class="kicker">На этом исследовательский цикл не заканчивается</div>
+      <h1>СПАСИБО<br><span class="line2">ЗА ВНИМАНИЕ.</span></h1>
+      <p class="thanks-copy">Svedos продолжает проверять, как превратить сложность работы со звуком в понятный следующий шаг — не забирая у музыканта авторство.</p>
+      <div class="thanks-sticker"><i></i> Вопросы · обсуждение · обратная связь</div>
+    </div>
+    <div class="thanks-visual"><div class="vinyl" aria-hidden="true"></div></div>
+  </div>
+  <div class="footer"><span>SVEDOS · LISTEN. LEARN. ITERATE.</span><span><strong>13</strong> / 13</span></div>
+</section>
+
+<div class="sources-panel" id="sourcesPanel" aria-hidden="true">
+  <div class="panel-head"><h3>Источники и материалы</h3><button class="close" id="closeSources" aria-label="Закрыть">×</button></div>
+  <div class="eyebrow">Рыночные данные и конкуренты</div>
+  <div class="source-list">
+    <a href="https://www.thebusinessresearchcompany.com/report/artificial-intelligence-ai-in-music-global-market-report" target="_blank" rel="noopener">[1] The Business Research Company — Artificial Intelligence in Music Global Market Report 2026–2030<small>Оценка рынка: $5.55B (2026), прогноз $12.86B (2030), CAGR 23.4%.</small></a>
+    <a href="https://moises.ai/insights/musician-ai-report-water-and-music/" target="_blank" rel="noopener">[2] Water & Music / Moises — Tools, not tricks: How musicians are actually using AI (March 2026)<small>Опрос 1 525 музыкантов; 67% использовали AI за последние 12 месяцев; задачи среди AI-пользователей.</small></a>
+    <a href="https://www.landr.com/ai" target="_blank" rel="noopener">[3] LANDR — How Musicians Really Use AI (18 November 2025)<small>Онлайн-опрос 1 241 участника сообщества LANDR; 87% reported AI use.</small></a>
+    <a href="https://www.landr.com/online-audio-mastering" target="_blank" rel="noopener">[4] LANDR — Online Audio Mastering<small>Официальное описание онлайн-мастеринга и цены за трек.</small></a>
+    <a href="https://izotope.com/community/blog/introducing-izotope-nectar-5" target="_blank" rel="noopener">[5] iZotope — Introducing Nectar 5 (23 November 2026)<small>Vocal Assistant, Custom Flow, модульная обработка вокала.</small></a>
+    <a href="https://www.sonible.com/products/smarteq4/" target="_blank" rel="noopener">[6] sonible — smart:EQ 4<small>AI-powered EQ, спектральное взаимодействие до 10 дорожек, профили вокала и инструментов.</small></a>
+    <a href="https://cryo-mix.com/help/nova-your-ai-mix-assistant" target="_blank" rel="noopener">[7] Cryo Mix — Nova: Your AI Mix Assistant<small>Управление миксом естественным языком и обработка отдельных стемов.</small></a>
+    <a href="https://www.mixroom.ai/support" target="_blank" rel="noopener">[8] Mixroom — Support / FAQ<small>AI Co-producer, партнёрский рабочий процесс, возможность принять, изменить или отменить изменения.</small></a>
+    <a href="https://svedos.ru/faq" target="_blank" rel="noopener">[9] SVEDOS — FAQ сервиса сведения и мастеринга<small>Совпадение названия в пересекающейся категории; юридический статус требует отдельной проверки.</small></a>
+  </div>
+  <div class="rule"></div><div class="eyebrow">Первичные материалы исследования</div>
+  <div class="source-list">
+    <a href="#" onclick="return false">[10] Внутренние материалы CustDev Svedos<small>Интервью с Владом и Кириллом, накопленные наблюдения, гипотезы и описание прототипа.</small></a>
+    <a href="#" onclick="return false">[11] Анкета «Сведение вокала: как вы это делаете и что мешает»<small>4 ответа, период 20.10.2026–15.11.2026. Первичные данные.</small></a>
+  </div>
+  <p class="smallprint" style="margin-top:20px">Внешние оценки отражают источники и выборки, указанные в самих исследованиях. Они не являются статистической оценкой конкретной целевой аудитории Svedos.</p>
+</div>
+
+<div class="notes-panel" id="notesPanel" aria-hidden="true">
+  <div class="panel-head"><h3>Подсказка к выступлению</h3><button class="close" id="closeNotes" aria-label="Закрыть">×</button></div>
+  <div class="notehint">Не сценарий · опорные мысли текущего слайда</div>
+  <p id="notesText"></p>
+</div>
+
+<button class="source-btn sources-toggle-floating" id="sourcesToggle">Источники</button>
+<div class="controls">
+  <button class="note-btn" id="notesToggle" title="Подсказки к выступлению (N)">Заметки N</button>
+  <button class="nav-btn" id="prev" aria-label="Предыдущий слайд">←</button>
+  <span class="counter" id="counter">01 / 13</span>
+  <button class="nav-btn" id="next" aria-label="Следующий слайд">→</button>
+  <button class="nav-btn" id="fullscreen" aria-label="Полноэкранный режим" title="Полноэкранный режим (F)">⛶</button>
+</div>
+<div class="progress"><span id="progress"></span></div>
+</div>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')];let index=0;
+ const counter=document.getElementById('counter'),progress=document.getElementById('progress');
+ const prev=document.getElementById('prev'),next=document.getElementById('next');
+ const sources=document.getElementById('sourcesPanel'),notes=document.getElementById('notesPanel');
+ const notesText=document.getElementById('notesText');
+ function closePanels(){sources.classList.remove('open');notes.classList.remove('open');sources.setAttribute('aria-hidden','true');notes.setAttribute('aria-hidden','true')}
+ function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;notesText.textContent=slides[index].dataset.notes||'';document.title=(index+1)+' · '+slides[index].dataset.title+' — SVEDOS'}
+ function go(n){index=Math.max(0,Math.min(slides.length-1,n));closePanels();render()}
+ prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
+ document.getElementById('fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement){document.getElementById('stage').requestFullscreen?.()}else{document.exitFullscreen?.()}});
+ document.getElementById('notesToggle').addEventListener('click',()=>{sources.classList.remove('open');sources.setAttribute('aria-hidden','true');notes.classList.toggle('open');notes.setAttribute('aria-hidden',notes.classList.contains('open')?'false':'true')});
+ document.getElementById('closeNotes').addEventListener('click',()=>{notes.classList.remove('open');notes.setAttribute('aria-hidden','true')});
+ document.querySelectorAll('.source-btn').forEach(b=>b.addEventListener('click',()=>{notes.classList.remove('open');notes.setAttribute('aria-hidden','true');sources.classList.toggle('open');sources.setAttribute('aria-hidden',sources.classList.contains('open')?'false':'true')}));
+ document.getElementById('closeSources').addEventListener('click',()=>{sources.classList.remove('open');sources.setAttribute('aria-hidden','true')});
+ document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1)}else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.getElementById('stage').requestFullscreen?.();else document.exitFullscreen?.()}else if(e.key.toLowerCase()==='n'){notes.classList.toggle('open');notes.setAttribute('aria-hidden',notes.classList.contains('open')?'false':'true')}else if(e.key.toLowerCase()==='s'){sources.classList.toggle('open');sources.setAttribute('aria-hidden',sources.classList.contains('open')?'false':'true')}else if(e.key==='Escape'){closePanels()}});
+ let touchX=0;document.getElementById('stage').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.getElementById('stage').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)go(index+(dx<0?1:-1))},{passive:true});
+ render();
+})();
+</script>
+</body>
+</html>
